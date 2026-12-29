@@ -1,21 +1,27 @@
-#include <stdio.h> /* Standard I/O library for printf and scanf */
+#include <stdio.h> 
 /* Helper function: maps total study minutes to a recommended break duration */
 int break_for_length(int total_mins) {
-    /* Pick tier 1 (<=90 min), tier 2 (<=180 min), or tier 3 (>180 min) */
-    int tier = (total_mins <= 90) ? 1 : (total_mins <= 180) ? 2 : 3;
+    int tier;
+    if (total_mins <= 90) {
+        tier = 1; /* Short session */
+    } else if (total_mins <= 180) {
+        tier = 2; /* Medium session */
+    } else {
+        tier = 3; /* Long session */
+    }
     switch (tier) {
-        case 1:  return 5;   // Short session: 5-minute break
-        case 2:  return 10;  // Medium session: 10-minute break
-        default: return 15;  // Long session: 15-minute break
+        case 1:  return 5;   //5-minute break
+        case 2:  return 10;  //10-minute break
+        default: return 15;  //15-minute break
     }
 }
 int main() {
     int hrs, mins, total;
-    int block = 40, breaks, each_break; // 40-minute focus chunk size
+    int block = 40, breaks, each_break; // 40-minute focus
     printf("Enter hours and minutes [hr min]: ");
     scanf("%d %d", &hrs, &mins);
     total = hrs * 60 + mins; // Convert hours + minutes into a single minute count
-    if (total <= 0) { // Reject zero or negative durations
+    if (total <= 0) { // Reject zero / negative durations
         printf("Invalid duration.\n");
         return 0;
     }
